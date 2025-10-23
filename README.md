@@ -1,40 +1,124 @@
-# Music Genre Classification — Lab Project (Starter)
+# 🎵 Music Genre Classification
 
-## Important: GTZAN dataset **is NOT** included
-The GTZAN dataset is copyrighted and cannot be distributed inside this ZIP.
-This project includes a small *synthetic mock dataset* (sine-wave-based audio) so you can run everything end-to-end.
-Replace `data/` with the real GTZAN folders (genre subfolders with .wav files) to train on real music.
+A Python project to classify music genres from audio files using machine learning (MFCC + RandomForest / CNN). Train your own model or predict genres for new audio files quickly.
 
-## What is included
-- `app.py` — Flask web app with an upload form (`/upload`) and `/predict` endpoint.
-- `src/train.py` — script to train a baseline RandomForest classifier on MFCC features.
-- `src/predict.py` — script to load saved model and predict on a file (CLI).
-- `src/utils.py` — helpers for MFCC extraction & dataset loading.
-- `data/mock_gtzan/` — synthetic dataset (10 genres × 20 short .wav files) to test the pipeline.
-- `requirements.txt` — libraries to install.
-- `models/` — model output will be placed here after training.
-- `examples/` — example curl commands and notes.
+---
 
-## How to use (quick)
-1. Create virtualenv and install:
-   ```
-   python -m venv venv
-   source venv/bin/activate   # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-2. Train:
-   ```
-   python src/train.py --data_dir data/mock_gtzan --model_out models/model.pkl
-   ```
-3. Run Flask app:
-   ```
-   python app.py
-   ```
-   Open http://127.0.0.1:5000/upload to upload a `.wav` and get prediction.
-4. To use real GTZAN:
-   - Download GTZAN separately and extract so you have `data/<genre>/*.wav`.
-   - Run training with `--data_dir data/` pointing to the GTZAN root.
+## 🔹 Features
 
-## Notes on algorithms
-If your lab forbids certain algorithms (you mentioned that some algorithms are not allowed), let me know which ones *specifically* and I will adjust the training script (e.g., use a simple logistic regression or naive Bayes instead of RandomForest).
+- Train a model on any audio dataset
+- Predict genre of new audio files
+- Preprocessing with MFCC features
+- Optional CLI / app interface for predictions
+- Example commands included
+
+---
+
+## 📂 Project Structure
+
+Music-Genre-Classification/
+├── app.py # Optional app interface
+├── src/
+│ ├── train.py # Train the model
+│ ├── predict.py # Predict genre
+│ └── utils.py # Helper functions
+├── examples/USAGE.md # Example commands
+├── requirements.txt # Dependencies
+├── models/ # Trained models
+└── README.md # This file
+
+yaml
+Copy code
+
+---
+
+## ⚡ Installation
+
+```bash
+Installation
+1️⃣ Clone the repository
+git clone https://github.com/anchalyadav01/Music-genre-Classification-.git
+cd Music-genre-Classification
+
+2️⃣ Check Python version
+
+This project requires Python 3.8+. Check your version:
+
+python --version
+
+
+If needed, install the latest Python 3 from python.org
+.
+
+3️⃣ Create a virtual environment (recommended)
+
+This keeps dependencies isolated:
+
+python -m venv venv
+
+
+Activate the environment:
+
+Windows:
+
+venv\Scripts\activate
+
+
+macOS / Linux:
+
+source venv/bin/activate
+
+4️⃣ Upgrade pip
+
+Ensure pip is up-to-date:
+
+pip install --upgrade pip
+
+5️⃣ Install dependencies
+
+Install all required Python packages:
+
+pip install -r requirements.txt
+
+
+Tip: If you get errors with librosa or numpy, try:
+
+pip install numpy scipy
+pip install librosa
+
+6️⃣ Verify installation
+
+Test by running Python:
+
+python
+
+
+Import libraries:
+
+import numpy
+import librosa
+import sklearn
+
+
+If no errors, installation is successful.
+
+🗂 Dataset
+Organize audio files by genre:
+
+Copy code
+dataset/
+├── blues/
+├── classical/
+└── rock/
+GTZAN dataset is not included (copyright). Use your own or download GTZAN separately.
+
+📖 Examples
+Check examples/USAGE.md for full commands and usage tips.
+
+🤝 Contributing
+Pull requests, issues, or suggestions for improvements are welcome.
+
+
+
+
 
