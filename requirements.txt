@@ -1,0 +1,14 @@
+numpy
+scipy
+scikit-learn
+librosa
+soundfile
+Flask
+joblib
+tqdm
+streamlit
+ploty 
+Matplotlib
+pandas
+torch 
+torchaudio
