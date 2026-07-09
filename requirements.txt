@@ -7,7 +7,7 @@ Flask
 joblib
 tqdm
 streamlit
-ploty 
+plotly 
 Matplotlib
 pandas
 torch 
